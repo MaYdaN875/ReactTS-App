@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { SkipForward, Play } from 'lucide-react';
+import confetti from 'canvas-confetti';
 
 const GAME_WORDS = [
   'REACT',
@@ -60,18 +61,56 @@ export const ScrambleWords = () => {
     // Previene el refresh de la página
     e.preventDefault();
     // Implementar lógica de juego
+
+    if (guess === currentWord){
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+      
+      setPoints(points + 1);
+      setGuess('');
+      const nextIndex = words.indexOf(currentWord) + 1;
+      const nextWord = words[nextIndex] ?? currentWord;
+
+      setCurrentWord(nextWord);
+      setScrambledWord(scrambleWord(nextWord));
+
+    }else{
+      setErrorCounter(errorCounter +1);
+    }
+
+    if( errorCounter >= maxAllowErrors){
+      setIsGameOver(true);
+    }
     console.log('Intento de adivinanza:', guess, currentWord);
 
   };
 
   const handleSkip = () => {
     console.log('Palabra saltada');
+    if( skipCounter >= maxSkips){
+      return;
+    }
+    setSkipCounter(skipCounter + 1);
+      const nextIndex = words.indexOf(currentWord) + 1;
+      const nextWord = words[nextIndex] ?? currentWord;
 
-    
+      setCurrentWord(nextWord);
+      setScrambledWord(scrambleWord(nextWord));
   };
 
   const handlePlayAgain = () => {
     console.log('Jugar de nuevo');
+    setIsGameOver(false);
+    setGuess('');
+    setErrorCounter(0);
+    setSkipCounter(0);
+    setPoints(0);
+    setWords(shuffleArray(GAME_WORDS));
+    setCurrentWord(words[0]);
+    setScrambledWord(scrambleWord(currentWord));
     
   };
 
