@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { MyTitle } from "./ui/MyTitle"
 import { MySubtitle } from "./ui/MySubtitle";
 
@@ -7,9 +7,9 @@ export const MemoHook = () => {
     const [title, setTitle] = useState('MemoHook');
     const [subtitle, setSubtitle] = useState('Subtitulo');
 
-    const handleCallMyAPI = () =>{
+    const handleCallMyAPI = useCallback(() =>{
         console.log('Calling my API...');
-    }
+    }, [] );
   return (
     <div className="bg-gradient flex flex-col gap-4">
         <MyTitle title={title}/>
